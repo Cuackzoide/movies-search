@@ -1033,24 +1033,6 @@ function showMovies(moviesArray, elementHTML) {
         </div>`;
   });
 }
-function showLinks(categoriesArray, elementHTML) {
-  elementHTML.innerHTML = "";
-  categoriesArray.forEach((category) => {
-    elementHTML.innerHTML += `<li class="nav-item" role="presentation">
-        <a class="nav-link" href="#">${category}</a>
-        </li>`;
-  });
-}
-
-function yearCategorizer(moviesArray) {
-  const categorias = [];
-  moviesArray.forEach((movie) => {
-    if (!categorias.includes(movie.year)) {
-      categorias.push(movie.year);
-    }
-  });
-  return categorias;
-}
 
 function availableMovies(moviesArray) {
   const availableMoviesList = moviesArray.filter((movie) => movie.isAvailable);
@@ -1083,15 +1065,11 @@ function applyFilters() {
 }
 
 //Select HTML elements
-const movieContainer = document.getElementById("movie-container");
-const navTabs = document.querySelector(".nav-tabs");
+const movieContainer = document.getElementById("moviesContainer");
 const checkAvailability = document.getElementById("availableOnlyCheckbox");
 const searchInput = document.getElementById("searchInput");
 
 showMovies(moviesData, movieContainer);
-
-const estrenos = yearCategorizer(moviesData);
-showLinks(estrenos, navTabs);
 
 navTabs.addEventListener("click", (e) => {
   e.preventDefault();
